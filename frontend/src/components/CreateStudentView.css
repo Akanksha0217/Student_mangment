@@ -1,0 +1,149 @@
+/* PAGE */
+.student-page {
+  padding: 1rem;
+  width: 100%;
+  margin-left: 260px; /* adjust based on sidebar */
+}
+
+/* HEADER */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.6rem;
+}
+
+.header h2 {
+  font-size: 1.3rem;
+  margin: 0;
+}
+
+.header p {
+  font-size: 0.75rem;
+  margin: 0;
+  opacity: 0.7;
+}
+
+/* SEARCH */
+.search-box {
+  display: flex;
+  gap: 0.3rem;
+}
+
+.search-box input {
+  padding: 0.35rem 0.5rem;
+  font-size: 0.8rem;
+  border-radius: 6px;
+  border: none;
+  outline: none;
+  width: 140px;
+}
+
+.search-box button {
+  padding: 0.35rem 0.6rem;
+  font-size: 0.75rem;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+}
+
+/* TABLE CARD */
+.table-card {
+  padding: 0.6rem;
+  border-radius: 12px;
+  max-width: 900px;
+}
+
+/* TABLE */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+th {
+  font-size: 0.78rem;
+  padding: 0.5rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+td {
+  padding: 0.4rem;
+  font-size: 0.82rem;
+  line-height: 1.2;
+}
+
+/* ROW HEIGHT */
+tbody tr {
+  height: 48px;
+}
+
+/* NAME CELL */
+.name-cell {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* AVATAR */
+.avatar {
+  width: 28px;
+  height: 28px;
+  font-size: 0.8rem;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* BADGE */
+.badge {
+  padding: 2px 6px;
+  font-size: 0.7rem;
+  border-radius: 10px;
+}
+
+/* ACTION BUTTONS */
+.actions {
+  display: flex;
+  gap: 5px;
+}
+
+.actions button {
+  width: 26px;
+  height: 26px;
+  font-size: 0.7rem;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+}
+
+/* EMPTY */
+.empty {
+  text-align: center;
+  font-size: 0.8rem;
+  padding: 0.8rem;
+}
+
+/* PAGINATION */
+.pagination {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  margin-top: 0.6rem;
+}
+
+.pagination button {
+  padding: 3px 7px;
+  font-size: 0.75rem;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  min-width: 28px;
+}
+
+.pagination .active {
+  font-weight: bold;
+  transform: scale(1.1);
+}
