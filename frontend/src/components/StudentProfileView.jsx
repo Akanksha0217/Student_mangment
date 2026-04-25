@@ -10,6 +10,9 @@ const StudentProfileView = ({ studentId, onBack }) => {
   const [editing, setEditing] = useState(false);
   const [editForm, setEditForm] = useState({ name: "", email: "", age: "" });
   const [errors, setErrors] = useState({});
+  const [newMark, setNewMark] = useState({ subject: "", mark: "" });
+  const [markErrors, setMarkErrors] = useState({});
+  const [addingMark, setAddingMark] = useState(false);
 
   const API_BASE = "http://localhost:3000/api";
 
@@ -70,6 +73,61 @@ const StudentProfileView = ({ studentId, onBack }) => {
     return Object.keys(newErrors).length === 0;
   };
 
+  const validateMarkForm = () => {
+    const newErrors = {};
+
+    if (!newMark.subject.trim()) {
+      newErrors.subject = "Subject is required";
+    }
+
+    if (newMark.mark === "" || newMark.mark === null) {
+      newErrors.mark = "Score is required";
+    } else if (Number(newMark.mark) < 0 || Number(newMark.mark) > 100) {
+      newErrors.mark = "Score must be between 0 and 100";
+    }
+
+    setMarkErrors(newErrors);
+    return Object.keys(newErrors).length === 0;
+  };
+
+  const handleMarkInputChange = (e) => {
+    const { name, value } = e.target;
+    setNewMark({ ...newMark, [name]: value });
+    if (markErrors[name]) {
+      setMarkErrors({ ...markErrors, [name]: "" });
+    }
+  };
+
+  const handleAddMark = async (e) => {
+    e.preventDefault();
+
+    if (!validateMarkForm()) {
+      return;
+    }
+
+    setAddingMark(true);
+    try {
+      await axios.post(`${API_BASE}/marks`, {
+        student_id: studentId,
+        subject: newMark.subject,
+        mark: Number(newMark.mark),
+      });
+
+      Swal.fire("Success", "Mark added successfully!", "success");
+      setNewMark({ subject: "", mark: "" });
+      setMarkErrors({});
+      fetchStudentData();
+    } catch (err) {
+      Swal.fire(
+        "Error",
+        err.response?.data?.message || "Unable to add mark",
+        "error",
+      );
+    } finally {
+      setAddingMark(false);
+    }
+  };
+
   const handleUpdate = async (e) => {
     e.preventDefault();
 
@@ -119,7 +177,7 @@ const StudentProfileView = ({ studentId, onBack }) => {
 
   const calculateAverage = () => {
     if (marks.length === 0) return 0;
-    const total = marks.reduce((sum, mark) => sum + mark.score, 0);
+    const total = marks.reduce((sum, mark) => sum + mark.mark, 0);
     return (total / marks.length).toFixed(2);
   };
 
@@ -304,7 +362,9 @@ const StudentProfileView = ({ studentId, onBack }) => {
                       <div className="info-content">
                         <label>Joined</label>
                         <span>
-                          {new Date(student.created_at).toLocaleDateString()}
+                          {student.created_at
+                            ? new Date(student.created_at).toLocaleDateString()
+                            : "N/A"}
                         </span>
                       </div>
                     </div>
@@ -356,6 +416,61 @@ const StudentProfileView = ({ studentId, onBack }) => {
                 </div>
               </div>
 
+              <div className="marks-form">
+                <form
+                  className="row g-3 align-items-end"
+                  onSubmit={handleAddMark}
+                >
+                  <div className="col-md-6">
+                    <div className="form-group">
+                      <label className="form-label">Subject</label>
+                      <input
+                        type="text"
+                        name="subject"
+                        className={`form-control ${markErrors.subject ? "is-invalid" : ""}`}
+                        value={newMark.subject}
+                        onChange={handleMarkInputChange}
+                        placeholder="Enter subject"
+                      />
+                      {markErrors.subject && (
+                        <div className="invalid-feedback">
+                          {markErrors.subject}
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                  <div className="col-md-4">
+                    <div className="form-group">
+                      <label className="form-label">Score</label>
+                      <input
+                        type="number"
+                        name="mark"
+                        min="0"
+                        max="100"
+                        className={`form-control ${markErrors.mark ? "is-invalid" : ""}`}
+                        value={newMark.mark}
+                        onChange={handleMarkInputChange}
+                        placeholder="Enter score"
+                      />
+                      {markErrors.mark && (
+                        <div className="invalid-feedback">
+                          {markErrors.mark}
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                  <div className="col-md-2">
+                    <button
+                      type="submit"
+                      className="btn btn-primary w-100"
+                      disabled={addingMark}
+                    >
+                      {addingMark ? "Adding..." : "Add Mark"}
+                    </button>
+                  </div>
+                </form>
+              </div>
+
               <div className="card-body">
                 {marks.length === 0 ? (
                   <div className="empty-state">
@@ -382,7 +497,7 @@ const StudentProfileView = ({ studentId, onBack }) => {
                         </thead>
                         <tbody>
                           {marks.map((mark) => {
-                            const gradeInfo = getGrade(mark.score);
+                            const gradeInfo = getGrade(mark.mark);
                             return (
                               <tr key={mark.id}>
                                 <td>
@@ -396,7 +511,7 @@ const StudentProfileView = ({ studentId, onBack }) => {
                                     className="score-badge"
                                     style={{ backgroundColor: gradeInfo.color }}
                                   >
-                                    {mark.score}%
+                                    {mark.mark}%
                                   </span>
                                 </td>
                                 <td>
@@ -411,9 +526,11 @@ const StudentProfileView = ({ studentId, onBack }) => {
                                   </span>
                                 </td>
                                 <td>
-                                  {new Date(
-                                    mark.created_at,
-                                  ).toLocaleDateString()}
+                                  {mark.created_at
+                                    ? new Date(
+                                        mark.created_at,
+                                      ).toLocaleDateString()
+                                    : "N/A"}
                                 </td>
                               </tr>
                             );

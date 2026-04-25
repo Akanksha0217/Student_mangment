@@ -15,13 +15,13 @@ const createMark = async (req, res) => {
 };
 
 const getMarks = async (req, res) => {
-  const { student_id } = req.query;
+  const studentId = req.params.student_id || req.query.student_id;
   try {
     let query = "SELECT * FROM marks";
     let params = [];
-    if (student_id) {
+    if (studentId) {
       query += " WHERE student_id = $1";
-      params = [student_id];
+      params = [studentId];
     }
     const result = await pool.query(query, params);
     success(res, "Marks retrieved", result.rows);

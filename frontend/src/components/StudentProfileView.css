@@ -279,6 +279,23 @@
   font-size: 1.3rem;
 }
 
+.marks-form {
+  padding: 1rem 1.5rem 0 1.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.marks-form .form-label {
+  margin-bottom: 0.35rem;
+}
+
+.marks-form .form-control {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.marks-form .invalid-feedback {
+  display: block;
+}
+
 .stats-summary {
   display: flex;
   gap: 1.5rem;
@@ -796,9 +813,8 @@
     font-size: 0.8rem;
   }
 }
-}
+
 
 .form-actions .btn {
   width: 100%;
-}
 }
